@@ -9,7 +9,7 @@ import pyrtools as pt
 
 def load_image(image_path, count):
     img = skimagio.imread(image_path)
-    if (count == 0):
+    if (count < 1):
         return rgb2gray(img)
     else:
         img_rgb = rgba2rgb(img)
@@ -44,11 +44,36 @@ def synthesis(input_texture, iterations=5, max_levels=3, orientations=6):
     return synthesized_texture
 
 def execute(count, io, mongo, s3, BUCKET_NAME, json):
-    if (count == 0):
-        sample_image = load_image('original.webp', count)
+    if (count < 1):
+        try: 
+            sample_image = load_image(
+                        # the path to the starting image in the cloud
+                        s3.generate_presigned_url(
+                            "get_object",
+                            Params={"Bucket": BUCKET_NAME, "Key": 'original.png'},
+                            ExpiresIn=3600,
+                        ), 
+                        count
+                    )
+        except Exception as e:
+            print(e)
+            print("here")
+            return ({"test-response": e})
+        
     else:
-        sample_image = mongo.db.concrete.find({'imagePath':f'synthesized_{count-1}.png'})
-        # sample_image = load_image(f'static/uploads/synthesized_{count-1}.png', count)
+        try: 
+            sample_image = load_image(
+                # the path to the previous image in the cloud 
+                s3.generate_presigned_url(
+                    "get_object",
+                    Params={"Bucket": BUCKET_NAME, "Key": f'synthesized_{count-1}.png'},
+                    ExpiresIn=3600,
+                ), 
+                count
+            )
+        except Exception as e:
+            print(e)
+            return ({"test-response": e})
         # sample_image = load_image(f'static/uploads/synthesized_{count-1}.png', count)
 
     sample_image = transform.resize(sample_image, (256, 256))

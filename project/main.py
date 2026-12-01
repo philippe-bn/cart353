@@ -72,7 +72,6 @@ def read():
     return info
 
 
-
 @app.route('/')
 def index():
     if "first_visit" not in session:  # first visit from this browser, only saved once
@@ -84,12 +83,9 @@ def index():
                            output=output,
                            info=read())
 
-# # Handle past uploaded images
-# @app.route('/pastUploads')
-# def pastUploads():
-#     img_list = os.listdir(app.config['UPLOAD_FOLDER'])
-#     app.logger.info(img_list)
-#     return img_list
+@app.route('/timeline')
+def timeline_page():
+    return render_template("timeline.html")
 
 # Handles retrieving images from the cloud
 @app.route('/pastUploads')
@@ -97,9 +93,7 @@ def pastUploads():
     signed_urls =[]
     # retrieve db data
     try:
-        results = mongo.db.concrete()
-          #return the file name
-        #return ({"test-response": "success"})
+        results = mongo.db.concrete.find() #return the file names
         json_array = list(results)
         for el in json_array:
             presigned_url = s3.generate_presigned_url(
@@ -112,6 +106,12 @@ def pastUploads():
     except Exception as e:
         print(e)
         return ({"test-response": e})
+# # Handle past uploaded images
+# @app.route('/pastUploads')
+# def pastUploads():
+#     img_list = os.listdir(app.config['UPLOAD_FOLDER'])
+#     app.logger.info(img_list)
+#     return img_list
 
 
 def counter():
@@ -160,10 +160,10 @@ def location():
 
     return jsonify(read())
 
-app.run(debug = True)
+# app.run(debug = True)
 
 
-# if __name__ == "__main__":
-#     port = int(os.environ.get("PORT", 10000))
-#     app.run(host="0.0.0.0", port="port")
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port="port")
 
