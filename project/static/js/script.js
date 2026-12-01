@@ -7,10 +7,8 @@ window.onload = function () {
     })
     .then(function (jsonData) {
         console.log(jsonData);
-        displayResponse(jsonData["test-response"],jsonData['presigned']);
-        // checkOverlay()
+        displayResponse(jsonData["test-response"],jsonData['presigned']);        
     })
-
 }
 
 function displayResponse(theResult, signedUrls){
@@ -25,6 +23,7 @@ function displayResponse(theResult, signedUrls){
         back.appendChild(container);
         
         let img = document.createElement("img");
+        img.id = "the_image"
         img.setAttribute("src", signedUrls[theResult.length-1]); // only the last one
         img.setAttribute("width", 400)
         img.setAttribute("height", 400)
@@ -33,26 +32,33 @@ function displayResponse(theResult, signedUrls){
     // }
 
     printResult(img)
+    checkOverlay()
 }
 
 function printResult(img){
     img.addEventListener("load", () => { window.print()})
 }
 
-// function checkOverlay(){
+function checkOverlay(){
+    document.querySelector("#the_image").addEventListener('mouseenter', displayInfo)
+    document.querySelector("#the_image").addEventListener('mouseleave', hideInfo)
+    
     // document.querySelector(".outer").addEventListener('click', displayInfo())
-//     document.querySelector(".outer").addEventListener(onmouseleave, hideInfo())
-// }
+    // document.querySelector(".outer").addEventListener(onmouseleave, hideInfo())
+}
 
 function displayInfo(){
-    print("mouse is over image")
-    const overlayInfo = document.querySelector("#info-collect");
-    overlayInfo.classList.add('showing');
+    console.log("mouse is over image")
+    // const overlayInfo = document.querySelector("#info-collect");
+    // overlayInfo.classList.add('showing');
+    document.querySelector("#info-collect").style.display="block"
 }
 
 function hideInfo(){
-    const overlayInfo = document.querySelector("#info-collect");
-    overlayInfo.classList.remove('showing');
+        console.log("mouse is not over image")
+    // const overlayInfo = document.querySelector("#info-collect");
+    // overlayInfo.classList.remove('showing');
+        document.querySelector("#info-collect").style.display="none"
 }
 
 // async function getIterations() {
