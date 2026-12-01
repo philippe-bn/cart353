@@ -97,11 +97,10 @@ def execute(count, io, mongo, s3, BUCKET_NAME, json):
     # save path to "concrete" collection in MongoDB CART353 database
     try:
         # insert name
-        print(mongo.db)
+        # print(mongo.db)
         res = mongo.db.concrete.insert_one(dataToMongo)
         # session['ids'] = result.inserted_ids
         # return redirect(url_for('testIds'))
         print("Inserted")
-        return
     except Exception as e:
         print(e)
