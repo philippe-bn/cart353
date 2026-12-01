@@ -57,7 +57,7 @@ def execute(count, io, mongo, s3, BUCKET_NAME, json):
                     )
         except Exception as e:
             print(e)
-            print("here")
+            print("Initial image did not load")
             return ({"test-response": e})
         
     else:
@@ -93,13 +93,6 @@ def execute(count, io, mongo, s3, BUCKET_NAME, json):
         f"synthesized_{count}.png",
         ExtraArgs={"ContentType": "png"})
     
-    # presigned_url = s3.generate_presigned_url(
-    #         "get_object",
-    #         Params={"Bucket": BUCKET_NAME, "Key": f"synthesized_{count}.png"}, # save file with keys el ['imagePath']
-    #         ExpiresIn=3600,
-    #         )
-    # return json.dumps({"url": presigned_url})
-    
     dataToMongo = {'imagePath':f"synthesized_{count}.png"}
     # save path to "concrete" collection in MongoDB CART353 database
     try:
@@ -108,7 +101,7 @@ def execute(count, io, mongo, s3, BUCKET_NAME, json):
         res = mongo.db.concrete.insert_one(dataToMongo)
         # session['ids'] = result.inserted_ids
         # return redirect(url_for('testIds'))
-        print("here")
-        return({"testInsert":"success"})
+        print("Inserted")
+        return
     except Exception as e:
         print(e)
