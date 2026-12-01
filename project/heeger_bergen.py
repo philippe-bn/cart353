@@ -43,7 +43,7 @@ def synthesis(input_texture, iterations=5, max_levels=3, orientations=6):
     synthesized_texture = histogram_matching(synthesized_texture, input_texture)
     return synthesized_texture
 
-def execute(count, io, mongo, s3, BUCKET_NAME, json):
+def execute(count, info, io, mongo, s3, BUCKET_NAME, json):
     if (count < 1):
         try: 
             sample_image = load_image(
@@ -93,8 +93,10 @@ def execute(count, io, mongo, s3, BUCKET_NAME, json):
         f"synthesized_{count}.png",
         ExtraArgs={"ContentType": "png"})
     
-    dataToMongo = {'imagePath':f"synthesized_{count}.png"}
-    # save path to "concrete" collection in MongoDB CART353 database
+    dataToMongo = {
+        'user_info':f"{info}", # stores the current viewer's info
+        'imagePath':f"synthesized_{count}.png" # stores the path to the viewer's iteration to "concrete" collection in MongoDB CART353 database
+        }
     try:
         # insert name
         # print(mongo.db)

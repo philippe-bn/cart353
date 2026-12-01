@@ -7,8 +7,10 @@ window.onload = function () {
     })
     .then(function (jsonData) {
         console.log(jsonData);
-        displayResponse(jsonData["test-response"],jsonData['presigned'])
-    });
+        displayResponse(jsonData["test-response"],jsonData['presigned']);
+        // checkOverlay()
+    })
+
 }
 
 function displayResponse(theResult, signedUrls){
@@ -24,6 +26,9 @@ function displayResponse(theResult, signedUrls){
         
         let img = document.createElement("img");
         img.setAttribute("src", signedUrls[theResult.length-1]); // only the last one
+        img.setAttribute("width", 400)
+        img.setAttribute("height", 400)
+        
         container.appendChild(img);        
     // }
 
@@ -32,6 +37,22 @@ function displayResponse(theResult, signedUrls){
 
 function printResult(img){
     img.addEventListener("load", () => { window.print()})
+}
+
+// function checkOverlay(){
+    // document.querySelector(".outer").addEventListener('click', displayInfo())
+//     document.querySelector(".outer").addEventListener(onmouseleave, hideInfo())
+// }
+
+function displayInfo(){
+    print("mouse is over image")
+    const overlayInfo = document.querySelector("#info-collect");
+    overlayInfo.classList.add('showing');
+}
+
+function hideInfo(){
+    const overlayInfo = document.querySelector("#info-collect");
+    overlayInfo.classList.remove('showing');
 }
 
 // async function getIterations() {

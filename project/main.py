@@ -77,11 +77,12 @@ def index():
     if "first_visit" not in session:  # first visit from this browser, only saved once
         session["first_visit"] = datetime.now().isoformat(timespec="seconds")
 
-    count, output = counter()    
-    heeger_bergen.execute(count, io, mongo, s3, BUCKET_NAME, json)
+    count, output = counter()
+    info = read()    
+    heeger_bergen.execute(count, info, io, mongo, s3, BUCKET_NAME, json)
     return render_template("index.html", 
                            output=output,
-                           info=read())
+                           info=info)
 
 @app.route('/timeline')
 def timeline_page():
@@ -115,19 +116,13 @@ def pastUploads():
 
 
 def counter():
-    # Adapted from: Source - https://stackoverflow.com/a/29733650
-    # Posted by MikeTGW
-    # Retrieved 2026-11-25, License - CC BY-SA 3.0
-
+    # Adapted from: Source - https://stackoverflow.com/a/29733650, Posted by MikeTGW, Retrieved 2026-11-25, License - CC BY-SA 3.0
     with open( "count.txt", "r" ) as f:
         count = f.read()
-
-    output = "The webpage has been accessed {count} times.".format(count=count)
-
+    output = "The wall has been visited {count} times.".format(count=count)
     count = int(count)
     with open( "count.txt", "w" ) as f:
         f.write( str(count+1) )
-
     return count, output
 
 # Add one to an event (clicks or tab_leaves), store in the session, return totals
@@ -137,12 +132,6 @@ def log():
     if event in ("clicks", "tab_leaves"):  # ignore anything else
         session[event] = session.get(event, 0) + 1
     return jsonify(read())
-
-# @app.route("/log")
-# def log():
-#     print(request)
-#     read()
-#     return("returning")
 
 # Read-only route for the buttons (does not count as a click)
 @app.route("/info")
@@ -160,10 +149,10 @@ def location():
 
     return jsonify(read())
 
-# app.run(debug = True)
+app.run(debug = True)
 
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 10000))
-    app.run(host="0.0.0.0", port="port")
+# if __name__ == "__main__":
+#     port = int(os.environ.get("PORT", 10000))
+#     app.run(host="0.0.0.0", port="port")
 
