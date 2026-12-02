@@ -25,6 +25,7 @@ Concrete Site runs on Render, on which it is hosted as a web service. Users' ses
 - The counter function is by MikeTGW, found on [stack overflow](https://stackoverflow.com/a/29733650) License - CC BY-SA 3.0
 - I was heavily inspired by Skyla and Abhi's *What's the worst that could happen with your data?*, the code for which is accessible [here](https://github.com/BrownEyeGirl/cart351/tree/main/mini_project_1) and live [here](https://mini-project-1-flask-app.onrender.com/).
 - I was also heavily guided by Sabine Rosenberg's [*testRender* repository](https://github.com/anomalse/testRender/tree/mongoTest) mongoTest branch.
+- Read Me formatting inspired by Émile Bédard and EpicDavi on [stack overflow](https://stackoverflow.com/a/24320279) License - CC BY-SA 4.0
 
 ## Read more
 
