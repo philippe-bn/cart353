@@ -29,8 +29,10 @@ Concrete Site runs on Render, on which it is hosted as a web service. Users' ses
 ## Read more
 
 A log of my project progress is available [here](/project/journal.md).
-![Receipt](/project/references/receipt.webp)
-![Receipt-texture](/project/references/receipt-texture.webp)
+
+Receipt             |  Receipt Texture
+:-------------------------:|:-------------------------:
+![Receipt](/project/references/receipt.webp)  |  ![Receipt-texture](/project/references/receipt-texture.webp)
 
 ## License
 
