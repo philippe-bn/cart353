@@ -12,7 +12,7 @@ Concrete Site runs on Render, on which it is hosted as a web service. Users' ses
 
 ## Image of the Experience:
 
-![Screenshot](/project/references/image.png)
+![Screenshot](/project/references/title.png)
 
 ## Attributions
 
