@@ -37,6 +37,30 @@ body {
     font-family: "Kode Mono", monospace;
 }
 
+#bigTitle {
+    font-size:xx-large;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 450px;
+    align-items: center;
+}
+
+#homewrapper::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+
+    display: block;
+    background-image: url('../images/original.png');
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    opacity: 20%;
+}
+
 #results {
     position: relative;
     display: flex;
@@ -83,10 +107,11 @@ body {
     display: none;
 }
 
-#timeline-btn {
+#btn {
     position: relative;
     display: flex;
     justify-content: center;
+    text-align: center;
     /* justify-content: flex-end; */
     /* align-self: center; */
     height: 30%;
@@ -98,11 +123,11 @@ body {
     margin-bottom: 25px;
 }
 
-#timeline-btn:hover {
+#btn:hover {
     background: #b8b8b8;
 }
 
-#timeline-btn a {
+#btn a {
     text-decoration: none;
     color: black;
 }

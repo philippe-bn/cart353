@@ -71,6 +71,16 @@ def read():
     })
     return info
 
+@app.route('/')
+def title():
+    presigned_url = s3.generate_presigned_url(
+                    "get_object",
+                    Params={"Bucket": BUCKET_NAME, "Key": "original.png"},
+                    ExpiresIn=3600,
+                    )
+    return render_template("title.html", 
+                           presigned=presigned_url)
+
 
 @app.route('/index')
 def index():
@@ -149,10 +159,10 @@ def location():
 
     return jsonify(read())
 
-# app.run(debug = True)
+app.run(debug = True)
 
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 10000))
-    app.run(host="0.0.0.0", port="port")
+# if __name__ == "__main__":
+#     port = int(os.environ.get("PORT", 10000))
+#     app.run(host="0.0.0.0", port="port")
 
