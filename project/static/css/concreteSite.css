@@ -18,13 +18,16 @@ nav {
     border-bottom: 2px solid #000000;
 }
 
+nav:hover {
+    background: #b8b8b8;
+}
+
 nav a {
     text-decoration: none;
     color: black;
 }
 
 nav a:hover {
-    color: rgb(84, 84, 84);
     transform: scale(1.02);
 }
 
@@ -41,6 +44,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 20px;
+    margin-bottom: 40px;
 }
 
 #result-container {
@@ -50,16 +54,56 @@ body {
 #back {
     display: flex;
     flex-direction: row;
+    justify-content: space-evenly;
+}
+
+#container {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-self: center;
+}
+
+#container:hover {
+    background: #b8b8b8;
+    transition: all 0.1s ease-in;
 }
 
 #info-collect {
     position: relative;
+    display: flex;
     justify-content: flex-end;
+    align-self: center;
     width: 50%;
+    height: 50%;
+    margin: 5px;
     padding: 5px;
     border: 2px solid #000000;
     z-index: 998;
     display: none;
+}
+
+#timeline-btn {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    /* justify-content: flex-end; */
+    /* align-self: center; */
+    height: 30%;
+    margin: 5px;
+    padding: 5px;
+    border: 2px solid #000000;
+    /* z-index: 998; */
+    display: block;
+}
+
+#timeline-btn:hover {
+    background: #b8b8b8;
+}
+
+#timeline-btn a {
+    text-decoration: none;
+    color: black;
 }
 
 footer {

@@ -20,6 +20,7 @@ function displayResponse(theResult, signedUrls){
     // for (let i = 0; i < theResult.length; i++) { 
         let container = document.createElement("div");
         container.classList.add("outer");
+        container.id = "container";
         back.appendChild(container);
         
         let img = document.createElement("img");
@@ -40,63 +41,29 @@ function printResult(img){
 }
 
 function checkOverlay(){
-    document.querySelector("#the_image").addEventListener('mouseenter', displayInfo)
-    document.querySelector("#the_image").addEventListener('mouseleave', hideInfo)
-    
-    // document.querySelector(".outer").addEventListener('click', displayInfo())
-    // document.querySelector(".outer").addEventListener(onmouseleave, hideInfo())
+    document.querySelector("#the_image").addEventListener('click', displayInfo)
 }
 
 function displayInfo(){
-    console.log("mouse is over image")
-    // const overlayInfo = document.querySelector("#info-collect");
+    // console.log("mouse is over image")
+    const overlayInfo = document.querySelector("#info-collect");
     // overlayInfo.classList.add('showing');
+    document.querySelector("#back").appendChild(overlayInfo);
     document.querySelector("#info-collect").style.display="block"
+
+    document.querySelector("#the_image").removeEventListener('click', displayInfo)
+    document.querySelector("#the_image").addEventListener('click', hideInfo)
 }
 
 function hideInfo(){
-        console.log("mouse is not over image")
+        // console.log("mouse is not over image")
     // const overlayInfo = document.querySelector("#info-collect");
     // overlayInfo.classList.remove('showing');
         document.querySelector("#info-collect").style.display="none"
+
+        document.querySelector("#the_image").removeEventListener('click', hideInfo)
+        document.querySelector("#the_image").addEventListener('click', displayInfo)
 }
-
-// async function getIterations() {
-//     try {
-//         await fetch("/pastUploads")
-//            .then(function (response) {
-//             return response.json();
-//           })
-//            .then(function (jsonData) {
-//            console.log(jsonData);
-//            displayResponse(jsonData["test-response"],jsonData['presigned'])
-//           });
-//     } catch (err) {
-//         console.log(err)
-//     }
-// }
-
-
-// function placeConcreteIterations(filename, i) {
-//     const url = `/static/uploads/${filename}`;
-//     // display previous files on timeline
-//     const img = document.createElement("img")
-//     img.src = url;
-//     document.body.appendChild(img)
-//     console.log("here")
-    
-// };
-
-// function placeNewConcreteIteration(filename) {
-//     const url = `/static/uploads/${filename}`; // change this for location of most recent, or name of most recent
-//     // display most recent file on homepage
-//     const recent = document.createElement("recent")
-//     recent.src = url;
-//     document.body.appendChild(recent)
-//     console.log("here")
-//     console.log(filename)
-// };
-
 
 // send an event to flask; flask adds one to this visitor's session counter
 async function log(event) {
@@ -129,13 +96,3 @@ addEventListener("visibilitychange", () => {
         })
     });
 })();
-
-// (async () => {
-//   const res = await fetch('https://ipwho.is/');
-//   const data = await res.json();
-//   if (!data.success) {
-//     console.error(data.message);
-//     return;
-//   }
-//   console.log(`${data.country} ${data.flag.emoji}`); // Example: United States 🇺🇸
-// })();
