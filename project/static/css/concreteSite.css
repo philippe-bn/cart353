@@ -95,6 +95,7 @@ body {
     border: 2px solid #000000;
     /* z-index: 998; */
     display: block;
+    margin-bottom: 25px;
 }
 
 #timeline-btn:hover {
@@ -104,6 +105,22 @@ body {
 #timeline-btn a {
     text-decoration: none;
     color: black;
+}
+
+#results-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: left;
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+#para {
+    margin: 5px;
+    padding: 5px;
+    border: 2px solid #000000;
 }
 
 footer {
