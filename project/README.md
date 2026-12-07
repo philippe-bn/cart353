@@ -1,6 +1,6 @@
 # Concrete Site
 ### Interactive web experience
-Philippe Beauchemin. CART 353. Fall 2026
+Philippe Beauchemin. CART 351 and CART 353. Fall 2026
 
 Link to project: https://concrete-site-xcc1.onrender.com/
 
