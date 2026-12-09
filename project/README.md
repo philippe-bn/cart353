@@ -6,7 +6,13 @@ Link to project: https://concrete-site-xcc1.onrender.com/
 
 ---
 
+![](/project/references/documentation_concreteSite_PhilippeBeauchemin/general-view-front-crop.JPG)
+![Generate the wall](/project/references/documentation_concreteSite_PhilippeBeauchemin/close-up-title.JPG)
+![](/project/references/documentation_concreteSite_PhilippeBeauchemin/general-view-print.JPG)
+
 Visit the virtual site of the wall. The wall is affected by visitors over time. The wall keeps a log of its visitors. Wall memorabilia is made available to visitors through the form of a printout commemorating your visit to the wall. Anyone can come to the concrete site.
+
+Photo credit: Émile Bédard
 
 ## Process and implemented tools
 
@@ -27,7 +33,7 @@ Concrete Site runs on Render, on which it is hosted as a web service. Users' ses
 - I was also heavily guided by Sabine Rosenberg's [*testRender* repository](https://github.com/anomalse/testRender/tree/mongoTest) mongoTest branch.
 - Read Me formatting inspired by Émile Bédard and EpicDavi on [stack overflow](https://stackoverflow.com/a/24320279) License - CC BY-SA 4.0
 
-## Dual course objectives
+## Dual Course Objectives
 
 | CART 351 | CART 353 |
 |---------------------------|-----------------------------------|
