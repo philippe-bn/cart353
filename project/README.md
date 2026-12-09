@@ -27,9 +27,21 @@ Concrete Site runs on Render, on which it is hosted as a web service. Users' ses
 - I was also heavily guided by Sabine Rosenberg's [*testRender* repository](https://github.com/anomalse/testRender/tree/mongoTest) mongoTest branch.
 - Read Me formatting inspired by Émile Bédard and EpicDavi on [stack overflow](https://stackoverflow.com/a/24320279) License - CC BY-SA 4.0
 
-## Read more
+## Dual course objectives
 
-A log of my project progress is available [here](/project/journal.md).
+| CART 351 | CART 353 |
+|--------------------------|---------------------------|
+| TECHNICAL DESCRIPTION    |
+| The goal of this project is to create a *COMPLETE FUNCTIONAL FLASK APPLICATION*. You will be implementing both the front end (HTML, CSS, JS) and backend (Flask and Python). Has to have the following new/additional features: |
+|<ul><li>takes input from users, saves that input permanently to a MongoDB database (cloud hosted).</li><li>retrieves data from the MongoDB database (see above), based on at least one query/condition specified by the client.</li><li>is visually rich, tantalizing, playful, unexpected, suprising.</li><li>holds the client's focus and attentionfor a good period of time (is engaging)</li><li>changes over time ... (is a living application) i.e. if I visit it today and tomorrow - when I visit it tomorrow something may have changed...</li><li>allows users to experience some representation: using the data that is stored in the json file(s) server side - as well as other data sets if you wish</li></ul> | |
+| DELIVERABLES: | |
+| - You will be required to complete and hand in the following parts: | |
+| - A complete Flask Application - nicely commented and organized. Make sure that if you seek assistance from a helpful resource -PLEASE CITE IT | |
+| - You CANNOT host your project live on github. If you would like to host your project live - you may but you are not required to. | |
+| - A written description (at least 2 paragraphs/ 500 words) explaining the motivations, intentions, references, resources, expected outcomes for the project. | |
+| - Remember, this is a Fine Arts class - the intention and motivations need not be conventional, serious etc. | |
+| - A written analyis (at least 4 paragraphs/ 1000 words) explaining the new features, evolution, experiments, and changes from the first iteration (Mini-project-one). | |
+| - Provide at least 5 screen grabs of the running program. | A log of my project progress is available [here](/project/journal.md). |
 
 Receipt             |  Receipt Texture
 :-------------------------:|:-------------------------:
