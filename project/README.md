@@ -28,6 +28,11 @@ Concrete Site [is deployed on Render - per CART 353 requirements](#dual-course-o
 | <ul><li>**A complete Flask Application** - nicely commented and organized. Make sure that if you seek assistance from a helpful resource -PLEASE CITE IT.</li><li>You **CANNOT host your project live on github**. If you would like to host your project live - you may but you are not required to.</li><li>**A written description** (at least 2 paragraphs/ 500 words) explaining the motivations, intentions, references, resources, expected outcomes for the project.</li><li>Remember, this is a Fine Arts class - the intention and motivations need not be conventional, serious etc.</li><li>**A written analyis** (at least 4 paragraphs/ 1000 words) explaining the **features, evolution, experiments**.</li><li>Provide at least **5 screen grabs** of the running program.</li></ul> | Concept & Critical Engagement (25 points) <ul><li>Originality of the idea, clarity of intent, engagement with computational art history and course themes, and critical framing.</li></ul> Algorithmic Implementation & Technical Quality (20 points) <ul><li>Stability, functionality, and quality of the live application. Sophistication of the algorithmic approach, evidence of iteration and debugging, and appropriate use of creative coding frameworks.</li></ul> Interactivity and/or Emergence (25 points) <ul><li>The depth of interactivity or the degree to which the project exhibits emergent behaviour, and the meaningfulness of user engagement.</li></ul> Aesthetics & Experiential Quality (20 points) <ul><li>Visual, auditory, and interactive design; the overall quality of the experience itself; and the intentionality of aesthetic choices.</li></ul> Final Presentation (10 points) <ul><li>Clarity, organization, ability to articulate the project's concept and process, and responsiveness to feedback.</li><ul> |
 |                           | As per the journal requirement, the log of my project progress is available [here](/project/journal.md). |
 
+## Project Proposal and Work-in-Progress Presentation
+For the [CART 353 requirement](#dual-course-objectives).
+
+Find my Project Proposal documents [here](/project/proposal/). Find my WIP Presentation [here](/project/wip-presentation/).
+
 ## Description
 For the [CART 351 requirement](#dual-course-objectives).
 
