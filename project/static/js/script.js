@@ -13,24 +13,22 @@ window.onload = function () {
 
 function displayResponse(theResult, signedUrls){
     // document.querySelector("#results").innerHTML = "";
-     let back = document.createElement("div");
+    let back = document.createElement("div");
     back.id = "back";
     document.querySelector("#results").appendChild(back);
     
-    // for (let i = 0; i < theResult.length; i++) { 
-        let container = document.createElement("div");
-        container.classList.add("outer");
-        container.id = "container";
-        back.appendChild(container);
+    let container = document.createElement("div");
+    container.classList.add("outer");
+    container.id = "container";
+    back.appendChild(container);
+
+    let img = document.createElement("img");
+    img.id = "the_image";
+    img.setAttribute("src", signedUrls[theResult.length-1]); // only the last one
+    img.setAttribute("width", 400)
+    img.setAttribute("height", 400)
         
-        let img = document.createElement("img");
-        img.id = "the_image"
-        img.setAttribute("src", signedUrls[theResult.length-1]); // only the last one
-        img.setAttribute("width", 400)
-        img.setAttribute("height", 400)
-        
-        container.appendChild(img);        
-    // }
+    container.appendChild(img);
 
     printResult(img)
     checkOverlay()

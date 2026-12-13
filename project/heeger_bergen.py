@@ -9,7 +9,7 @@ import pyrtools as pt
 
 def load_image(image_path, count):
     img = skimagio.imread(image_path)
-    if (count < 1):
+    if (count < 2):
         return rgb2gray(img)
     else:
         img_rgb = rgba2rgb(img)
@@ -44,7 +44,8 @@ def synthesis(input_texture, iterations=5, max_levels=3, orientations=6):
     return synthesized_texture
 
 def execute(count, info, io, mongo, s3, BUCKET_NAME, json):
-    if (count < 1):
+    print("Generating the image!")
+    if (count < 2):
         try: 
             sample_image = load_image(
                         # the path to the starting image in the cloud
@@ -73,6 +74,8 @@ def execute(count, info, io, mongo, s3, BUCKET_NAME, json):
             )
         except Exception as e:
             print(e)
+            print(count)
+            print("Failing to retrieve previous image")
             return ({"test-response": e})
         # sample_image = load_image(f'static/uploads/synthesized_{count-1}.png', count)
 
@@ -84,6 +87,7 @@ def execute(count, info, io, mongo, s3, BUCKET_NAME, json):
         plt.imsave(buf, synthesized, cmap='gray', format="png")
         buf.seek(0)
     except Exception as e:
+        print("Saving to buffer failed")
         print(e)
 
     # save file to "concrete" bucket on R2
@@ -105,4 +109,5 @@ def execute(count, info, io, mongo, s3, BUCKET_NAME, json):
         # return redirect(url_for('testIds'))
         print("Inserted")
     except Exception as e:
+        print("Not inserted to Mongo")
         print(e)

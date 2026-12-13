@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 import boto3
 from botocore.client import Config
 from flask_pymongo import PyMongo
+from pymongo import ReturnDocument
+from bson.objectid import ObjectId
 
 load_dotenv()
 
@@ -88,8 +90,11 @@ def index():
         session["first_visit"] = datetime.now().isoformat(timespec="seconds")
 
     count, output = counter()
-    info = read()    
+    print("Counter loaded in")
+    info = read()
+    print("Info was read")    
     heeger_bergen.execute(count, info, io, mongo, s3, BUCKET_NAME, json)
+    print("Rendering index.html now...")
     return render_template("index.html", 
                            output=output,
                            info=info)
@@ -104,7 +109,7 @@ def pastUploads():
     signed_urls =[]
     # retrieve db data
     try:
-        results = mongo.db.concrete.find() #return the file names
+        results = mongo.db.concrete.find({"_id":{"$nin": [ObjectId('6b1efad48620687c7e2a1c80')]}}) #return all the file names and ignore the counter
         json_array = list(results)
         for el in json_array:
             presigned_url = s3.generate_presigned_url(
@@ -113,27 +118,31 @@ def pastUploads():
                 ExpiresIn=3600,
                 )
             signed_urls.append(presigned_url)
+        print("Images from Cloudflare retrieved")
         return ({"test-response":json_array,"presigned":signed_urls})
     except Exception as e:
+        print("Error retrieving images from cloud")
         print(e)
         return ({"test-response": e})
-# # Handle past uploaded images
-# @app.route('/pastUploads')
-# def pastUploads():
-#     img_list = os.listdir(app.config['UPLOAD_FOLDER'])
-#     app.logger.info(img_list)
-#     return img_list
 
 
 def counter():
-    # Adapted from: Source - https://stackoverflow.com/a/29733650, Posted by MikeTGW, Retrieved 2026-11-25, License - CC BY-SA 3.0
-    with open( "count.txt", "r" ) as f:
-        count = f.read()
-    output = "The wall has been visited {count} times.".format(count=count)
-    count = int(count)
-    with open( "count.txt", "w" ) as f:
-        f.write( str(count+1) )
-    return count, output
+    try:
+        countDataUpdated = mongo.db.concrete.find_one_and_update(
+                {"_id": ObjectId('6b1efad48620687c7e2a1c80')}, # everytime i reboot it, update this with new counter
+                {"$inc": {"count": 1}},
+                return_document=ReturnDocument.AFTER)
+        # print("Updated document:")
+        # print(countDataUpdated)
+        count = countDataUpdated["count"]
+        output = "The wall has been visited {count} times.".format(count=count)
+        
+        return count, output
+    # except:
+        count = 0
+        countData = mongo.db.concrete.insert_one({"count":count})
+    except Exception as e:
+        print(e)
 
 # Add one to an event (clicks or tab_leaves), store in the session, return totals
 @app.route("/log", methods=["POST"])
