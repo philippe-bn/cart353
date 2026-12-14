@@ -33,6 +33,14 @@ For the [CART 353 requirement](#dual-course-objectives).
 
 Find my Project Proposal documents [here](/project/proposal/). Find my WIP Presentation [here](/project/wip-presentation/).
 
+## Emergence
+For the [CART 353 requirement](#dual-course-objectives).
+
+My project presents an emergent quality, evidenced when looking at 100 iterations side by side or sequentially:
+
+![](/project/references/100iters.png)
+![](/project/references/sequence0-100.gif)
+
 ## Description
 For the [CART 351 requirement](#dual-course-objectives).
 
