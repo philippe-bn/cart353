@@ -102,6 +102,7 @@ Backend <br>
 
 Frontend <br>
 - Same as last week
+
 Physical <br>
 - Get printer working: got the printer working by downloading the driver [here](https://www.crs-usa.com/products/printers/retired-printer-models/snbc-printer-btp-r880np-black)
 
