@@ -66,7 +66,7 @@ Backend <br>
 - Add a condition that the first iteration takes the realistic concrete image, every other is feedback in HB python
 - So save another synthesized.png in a place to retrieve for the feedback process? Or use the counter to select the previous one?
 - Retrieve user's information with help from Skyla's code
-- Use this to affect iteration? Have it select a different starting image? Blend?
+- Use this to affect iteration? Have it select a different starting image? Blend? <br>
 Frontend <br>
 - Set up timeline page
 - Style home page
@@ -77,10 +77,37 @@ Frontend <br>
 To-do list: <br>
 Backend <br>
 - Retrieve session information like [Skyla did](https://github.com/BrownEyeGirl/cart351/tree/main/mini_project_1)
-- Get project running online (use Render?)
+- Get project running online (use Render?) <br>
 Frontend <br>
 - Same as last week
 Physical <br>
-- Get printer working
-UPDATES:
-- Got the printer working by downloading the driver [here](https://www.crs-usa.com/products/printers/retired-printer-models/snbc-printer-btp-r880np-black)
+- Get printer working: got the printer working by downloading the driver [here](https://www.crs-usa.com/products/printers/retired-printer-models/snbc-printer-btp-r880np-black)
+
+Meeting with Sabine- **27/11/26** <br>
+*IMPLEMENTATION* <br>
+To-do list: <br>
+Backend <br>
+- Debug POST method from Skyla's code
+- Learn to set up Cloudflare
+- Deploy on Render and debug <br>
+Frontend <br>
+- Same as last week
+
+Last push- **30/11/26** <br>
+*IMPLEMENTATION and DEBUGGING* <br>
+To-do list: <br>
+Backend <br>
+- Debug excessive load time on Render <br>
+Frontend <br>
+- adding some styling (which I brought some in from my CART 211 website from last year), some front end interactive components, completing as much debugging as I can
+
+FINAL PRESENTATION- **2/12/26** <br>
+- Took some documentation pictures with Emile after my presentation.
+
+Post-mortem- **14/12/26** <br>
+*DEBUGGING and DOCUMENTATION* <br>
+- I fixed the counter by putting it on MongoDB. Now able to prove that there is emergence. Wrote and outlined all the joint requirements in my READ ME. <br>
+Future improvements: <br>
+- Fix updated session variables (ram)
+- More pages, more interactions, more storytelling
+- Bring into a physical form (livestream of concrete slab?)
