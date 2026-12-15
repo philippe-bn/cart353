@@ -66,7 +66,8 @@ Backend <br>
 - Add a condition that the first iteration takes the realistic concrete image, every other is feedback in HB python
 - So save another synthesized.png in a place to retrieve for the feedback process? Or use the counter to select the previous one?
 - Retrieve user's information with help from Skyla's code
-- Use this to affect iteration? Have it select a different starting image? Blend? <br>
+- Use this to affect iteration? Have it select a different starting image? Blend?
+
 Frontend <br>
 - Set up timeline page
 - Style home page
@@ -77,7 +78,8 @@ Frontend <br>
 To-do list: <br>
 Backend <br>
 - Retrieve session information like [Skyla did](https://github.com/BrownEyeGirl/cart351/tree/main/mini_project_1)
-- Get project running online (use Render?) <br>
+- Get project running online (use Render?)
+
 Frontend <br>
 - Same as last week
 Physical <br>
@@ -89,7 +91,8 @@ To-do list: <br>
 Backend <br>
 - Debug POST method from Skyla's code
 - Learn to set up Cloudflare
-- Deploy on Render and debug <br>
+- Deploy on Render and debug
+
 Frontend <br>
 - Same as last week
 
@@ -97,7 +100,8 @@ Last push- **30/11/26** <br>
 *IMPLEMENTATION and DEBUGGING* <br>
 To-do list: <br>
 Backend <br>
-- Debug excessive load time on Render <br>
+- Debug excessive load time on Render
+
 Frontend <br>
 - adding some styling (which I brought some in from my CART 211 website from last year), some front end interactive components, completing as much debugging as I can
 
@@ -106,7 +110,8 @@ FINAL PRESENTATION- **2/12/26** <br>
 
 Post-mortem- **14/12/26** <br>
 *DEBUGGING and DOCUMENTATION* <br>
-- I fixed the counter by putting it on MongoDB. Now able to prove that there is emergence. Wrote and outlined all the joint requirements in my READ ME. <br>
+- I fixed the counter by putting it on MongoDB. Now able to prove that there is emergence. Wrote and outlined all the joint requirements in my READ ME.
+
 Future improvements: <br>
 - Fix updated session variables (ram)
 - More pages, more interactions, more storytelling
